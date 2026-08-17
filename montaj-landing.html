@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONTAJ — Professional Video Editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1013;
+    --panel:#171A1F;
+    --panel-2:#1D2127;
+    --line:#2A2F37;
+    --text:#F5F1E8;
+    --muted:#9BA0A8;
+    --amber:#F2A93B;
+    --teal:#2FB6B0;
+    --font-display-en:'Space Grotesk', sans-serif;
+    --font-body-en:'Inter', sans-serif;
+    --font-ar:'Tajawal', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body-en);
+    overflow-x:hidden;
+    transition:background .3s;
+  }
+  body[dir="rtl"]{font-family:var(--font-ar);}
+  body[dir="rtl"] .display{font-family:var(--font-ar);}
+  .display{font-family:var(--font-display-en);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+  }
+
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,16,19,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    font-family:var(--font-display-en);
+    font-weight:700;
+    font-size:1.4rem;
+    letter-spacing:0.02em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:26px;height:26px;
+    border:2px solid var(--amber);
+    border-radius:3px;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    width:2px;height:14px;
+    background:var(--amber);
+    transform:translate(-50%,-50%);
+  }
+  nav{display:flex;align-items:center;gap:28px;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:0.92rem;
+    font-weight:500;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  .lang-toggle{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+    background:var(--panel);
+  }
+  .lang-toggle button{
+    border:none;background:transparent;color:var(--muted);
+    padding:7px 16px;font-size:0.85rem;font-weight:600;
+    transition:all .2s;
+  }
+  .lang-toggle button.active{background:var(--amber);color:#1a1300;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 40px;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.78rem;font-weight:600;letter-spacing:0.12em;
+    color:var(--teal);text-transform:uppercase;
+    background:rgba(47,182,176,0.1);
+    border:1px solid rgba(47,182,176,0.3);
+    padding:6px 14px;border-radius:20px;margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+
+  h1.headline{
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    max-width:820px;
+    margin:0 auto 22px;
+  }
+  h1.headline .accent{color:var(--amber);}
+
+  .subcopy{
+    font-size:1.15rem;
+    color:var(--muted);
+    max-width:560px;
+    margin:0 auto 40px;
+    line-height:1.6;
+  }
+
+  .waitlist-form{
+    display:flex;gap:10px;
+    max-width:460px;margin:0 auto;
+    flex-wrap:wrap;justify-content:center;
+  }
+  .waitlist-form input[type="email"], .waitlist-form input[type="tel"]{
+    flex:1;min-width:180px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:14px 18px;
+    border-radius:10px;
+    font-size:0.98rem;
+    font-family:inherit;
+  }
+  .waitlist-form input::placeholder{color:var(--muted);}
+  .btn-primary{
+    background:var(--amber);
+    color:#1a1300;
+    border:none;
+    padding:14px 26px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:0.98rem;
+    white-space:nowrap;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(242,169,59,0.25);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-primary:disabled{opacity:0.6;cursor:default;transform:none;box-shadow:none;}
+
+  .form-note{
+    margin-top:14px;
+    font-size:0.85rem;
+    color:var(--muted);
+    min-height:20px;
+  }
+  .form-note.success{color:var(--teal); font-weight:600;}
+
+  .count-row{
+    margin-top:8px;
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  .count-row strong{color:var(--text);}
+
+  /* ---------- Filmstrip signature element ---------- */
+  .filmstrip-wrap{
+    margin-top:70px;
+    position:relative;
+    padding:20px 0;
+  }
+  .filmstrip{
+    display:flex;
+    gap:0;
+    overflow:hidden;
+    border-top:2px solid var(--line);
+    border-bottom:2px solid var(--line);
+    position:relative;
+  }
+  .frame{
+    flex:0 0 auto;
+    width:160px;
+    height:100px;
+    position:relative;
+    border-inline-end:1px solid var(--line);
+    background:linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+    overflow:hidden;
+  }
+  .frame::before, .frame::after{
+    content:"";
+    position:absolute;
+    left:6px;right:6px;
+    height:6px;
+    background:repeating-linear-gradient(90deg, var(--bg) 0 5px, transparent 5px 11px);
+  }
+  .frame::before{top:2px;}
+  .frame::after{bottom:2px;}
+  .frame .grad{
+    position:absolute;inset:12px 10px;
+    border-radius:2px;
+    opacity:0.55;
+  }
+  .frame:nth-child(4n+1) .grad{background:linear-gradient(135deg, var(--amber), transparent);}
+  .frame:nth-child(4n+2) .grad{background:linear-gradient(135deg, var(--teal), transparent);}
+  .frame:nth-child(4n+3) .grad{background:linear-gradient(135deg, #6b6f78, transparent);}
+  .frame:nth-child(4n+4) .grad{background:linear-gradient(135deg, var(--amber), var(--teal));}
+  .frame .fnum{
+    position:absolute;bottom:14px;
+    inset-inline-start:14px;
+    font-family:var(--font-display-en);
+    font-size:0.65rem;
+    color:var(--muted);
+    letter-spacing:0.05em;
+  }
+  .strip-track{
+    display:flex;
+    animation:scrollstrip 26s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .strip-track{animation:none;} }
+  @keyframes scrollstrip{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  body[dir="rtl"] .strip-track{animation-name:scrollstripRTL;}
+  @keyframes scrollstripRTL{
+    from{transform:translateX(0);}
+    to{transform:translateX(50%);}
+  }
+  .playhead{
+    position:absolute;top:-10px;bottom:-10px;
+    width:2px;background:var(--amber);
+    left:38%;
+    box-shadow:0 0 10px rgba(242,169,59,0.6);
+  }
+  .playhead::before{
+    content:"";
+    position:absolute;top:-6px;left:50%;
+    transform:translateX(-50%);
+    width:0;height:0;
+    border-left:7px solid transparent;
+    border-right:7px solid transparent;
+    border-top:9px solid var(--amber);
+  }
+
+  /* ---------- Sections generic ---------- */
+  section{padding:96px 0; scroll-margin-top:88px;}
+  #waitlist{scroll-margin-top:88px;}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .kicker{
+    font-family:var(--font-display-en);
+    font-size:0.8rem;font-weight:600;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--amber);
+    margin-bottom:14px;
+  }
+  body[dir="rtl"] .kicker{font-family:var(--font-ar);}
+  h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight:700;letter-spacing:-0.01em;
+    margin-bottom:14px;
+  }
+  .section-head p{color:var(--muted);font-size:1.05rem;line-height:1.6;}
+
+  /* Services grid */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  @media (max-width:860px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--panel);
+    padding:32px 26px;
+    transition:background .2s;
+  }
+  .service-card:hover{background:var(--panel-2);}
+  .service-frame{
+    font-family:var(--font-display-en);
+    font-size:0.75rem;color:var(--muted);
+    margin-bottom:20px;
+    letter-spacing:0.05em;
+  }
+  .service-card h3{
+    font-size:1.15rem;font-weight:600;margin-bottom:10px;
+  }
+  .service-card p{color:var(--muted);font-size:0.92rem;line-height:1.55;}
+
+  /* How it works */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  @media (max-width:860px){ .steps{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr;} }
+  .step{position:relative;padding-inline-start:0;}
+  .step-num{
+    font-family:var(--font-display-en);
+    font-size:2.4rem;font-weight:700;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--line);
+    margin-bottom:14px;
+    display:block;
+  }
+  .step h4{font-size:1.02rem;font-weight:600;margin-bottom:8px;}
+  .step p{color:var(--muted);font-size:0.9rem;line-height:1.55;}
+
+  /* Waveform divider */
+  .waveform{
+    display:flex;align-items:center;justify-content:center;
+    gap:3px;height:44px;margin:0 auto;
+    max-width:1120px;padding:0 24px;
+  }
+  .waveform span{
+    width:3px;border-radius:2px;
+    background:var(--line);
+    flex-shrink:0;
+  }
+
+  /* Final CTA */
+  .cta-section{
+    text-align:center;
+    background:radial-gradient(ellipse at center, rgba(242,169,59,0.06), transparent 70%);
+  }
+  .cta-section h2{max-width:520px;margin-inline:auto;}
+  .cta-section .section-head{margin-inline:auto;text-align:center;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+  }
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:16px;
+  }
+  .footer-inner .logo{font-size:1.1rem;}
+  footer .muted{color:var(--muted);font-size:0.85rem;}
+</style>
+</head>
+<body dir="ltr">
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><span class="logo-mark"></span><span data-i18n="brand">MONTAJ</span></div>
+    <nav>
+      <div class="nav-links">
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#waitlist" data-i18n="nav_waitlist">Book now</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" onclick="setLang('ar')">AR</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Launching soon</span></div>
+    <h1 class="headline display">
+      <span data-i18n="h1_pre">Your footage.</span><br>
+      <span class="accent" data-i18n="h1_accent">Our cut.</span>
+    </h1>
+    <p class="subcopy" data-i18n="sub">Professional video editing for creators, brands, and businesses — a finished cut back in your hands in 48 hours.</p>
+
+    <form class="waitlist-form" id="waitlist-form">
+      <input type="email" id="email-input" placeholder="you@email.com" data-i18n-placeholder="email_placeholder" required aria-label="Email address">
+      <input type="tel" id="phone-input" placeholder="Phone number" data-i18n-placeholder="phone_placeholder" required aria-label="Phone number">
+      <button type="submit" class="btn-primary" id="submit-btn" data-i18n="cta_join">Join the waitlist</button>
+    </form>
+    <div class="form-note" id="form-note"></div>
+    <div class="count-row"><strong id="waitlist-count">—</strong> <span data-i18n="count_label">people already on the list</span></div>
+
+    <div class="filmstrip-wrap">
+      <div class="filmstrip">
+        <div class="strip-track" id="strip-track"></div>
+        <div class="playhead"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="waveform" id="waveform"></div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="how_kicker">The process</div>
+      <h2 data-i18n="how_title">Four steps to delivery.</h2>
+    </div>
+    <div class="steps" id="steps-grid"></div>
+  </div>
+</section>
+
+<section class="cta-section" id="waitlist">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="cta_kicker">Early access</div>
+      <h2 data-i18n="cta_title">Be first in line when we open.</h2>
+      <p data-i18n="cta_sub">Early members get priority turnaround and founding-member pricing for their first three edits.</p>
+    </div>
+    <form class="waitlist-form" id="waitlist-form-2">
+      <input type="email" id="email-input-2" placeholder="you@email.com" data-i18n-placeholder="email_placeholder" required aria-label="Email address">
+      <input type="tel" id="phone-input-2" placeholder="Phone number" data-i18n-placeholder="phone_placeholder" required aria-label="Phone number">
+      <button type="submit" class="btn-primary" id="submit-btn-2" data-i18n="cta_join">Join the waitlist</button>
+    </form>
+    <div class="form-note" id="form-note-2"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo"><span class="logo-mark"></span><span data-i18n="brand">MONTAJ</span></div>
+    <div class="muted" data-i18n="footer_tag">Professional video editing, on demand.</div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  en: {
+    brand: "MONTAJ",
+    nav_services: "Services",
+    nav_how: "How it works",
+    nav_waitlist: "Book now",
+    eyebrow: "Launching soon",
+    h1_pre: "Your footage.",
+    h1_accent: "Our cut.",
+    sub: "Professional video editing for creators, brands, and businesses — a finished cut back in your hands in 48 hours.",
+    email_placeholder: "you@email.com",
+    phone_placeholder: "Phone number",
+    cta_join: "Join the waitlist",
+    count_label: "people already on the list",
+    services_kicker: "What we edit",
+    services_title: "Every cut, one team.",
+    services_sub: "From a 15-second reel to a 45-minute doc, send us the raw footage and tell us the story you want told.",
+    how_kicker: "The process",
+    how_title: "Four steps to delivery.",
+    cta_kicker: "Early access",
+    cta_title: "Be first in line when we open.",
+    cta_sub: "Early members get priority turnaround and founding-member pricing for their first three edits.",
+    footer_tag: "Professional video editing, on demand.",
+    services: [
+      {n:"REEL 01", t:"Short-form & reels", d:"Fast, punchy cuts for Instagram, TikTok, and YouTube Shorts — hook-first, captioned, ready to post."},
+      {n:"REEL 02", t:"YouTube long-form", d:"Full-length narrative edits with pacing, sound design, and thumbnails that match your channel's voice."},
+      {n:"REEL 03", t:"Brand & promo", d:"Polished commercial cuts for launches, ads, and product films that hold attention and hold up on-brand."},
+      {n:"REEL 04", t:"Podcast clipping", d:"Turn a long conversation into a week of shareable clips, subtitled and framed for every platform."},
+      {n:"REEL 05", t:"Color grading", d:"Consistent, cinematic color across every scene — from flat log footage to a finished look."},
+      {n:"REEL 06", t:"Motion graphics", d:"Titles, lower-thirds, and animated overlays that make an edit feel finished, not just cut."}
+    ],
+    steps: [
+      {t:"Upload your footage", d:"Drop raw clips and any brand assets straight into your project space."},
+      {t:"Brief the edit", d:"Tell us the tone, length, and references — or point us to something you love."},
+      {t:"We cut", d:"Your editor works the timeline while you get on with everything else."},
+      {t:"Review & deliver", d:"Get your first cut in 48 hours, request revisions, and download the final file."}
+    ],
+    email_invalid: "Please enter a valid email address.",
+    phone_invalid: "Please enter a valid phone number.",
+    email_success: "You're on the list — we'll be in touch.",
+    email_sending: "Adding you..."
+  },
+  ar: {
+    brand: "مونتاج",
+    nav_services: "خدماتنا",
+    nav_how: "كيف نعمل",
+    nav_waitlist: "احجز",
+    eyebrow: "الإطلاق قريباً",
+    h1_pre: "لقطاتك.",
+    h1_accent: "مونتاجنا.",
+    sub: "مونتاج احترافي للصناع والعلامات التجارية والشركات — تستلم نسختك الجاهزة خلال 48 ساعة.",
+    email_placeholder: "بريدك الإلكتروني",
+    phone_placeholder: "رقم جوالك",
+    cta_join: "احجز",
+    count_label: "شخص مسجل بالفعل",
+    services_kicker: "ماذا نُحرّر",
+    services_title: "كل أنواع المونتاج، فريق واحد.",
+    services_sub: "من ريل مدته 15 ثانية إلى فيلم وثائقي مدته 45 دقيقة، أرسل لنا اللقطات الخام وأخبرنا بالقصة التي تريد سردها.",
+    how_kicker: "خطوات العمل",
+    how_title: "أربع خطوات حتى التسليم.",
+    cta_kicker: "وصول مبكر",
+    cta_title: "كن أول من ينضم عند الإطلاق.",
+    cta_sub: "الأعضاء الأوائل يحصلون على أولوية في التسليم وأسعار خاصة لأول ثلاث مشاريع.",
+    footer_tag: "مونتاج احترافي، عند الطلب.",
+    services: [
+      {n:"لقطة ٠١", t:"محتوى قصير وريلز", d:"مونتاج سريع وجذاب لإنستغرام وتيك توك ويوتيوب شورتس، بترجمة جاهزة ومقدمة تشد الانتباه."},
+      {n:"لقطة ٠٢", t:"محتوى يوتيوب الطويل", d:"مونتاج سردي كامل بإيقاع وصوت مصمم بعناية وصور مصغرة تناسب هوية قناتك."},
+      {n:"لقطة ٠٣", t:"محتوى تجاري وترويجي", d:"مونتاج احترافي لإطلاق المنتجات والإعلانات يجذب الانتباه ويحافظ على هوية علامتك."},
+      {n:"لقطة ٠٤", t:"مقاطع البودكاست", d:"حوّل حلقة طويلة إلى أسبوع كامل من المقاطع القابلة للمشاركة، مترجمة ومهيأة لكل منصة."},
+      {n:"لقطة ٠٥", t:"تصحيح الألوان", d:"ألوان متسقة وسينمائية في كل مشهد، من لقطات خام إلى مظهر نهائي احترافي."},
+      {n:"لقطة ٠٦", t:"الرسوم المتحركة", d:"عناوين وشرائط سفلية وتراكبات متحركة تجعل العمل يبدو مكتملاً لا مجرد قص."}
+    ],
+    steps: [
+      {t:"ارفع لقطاتك", d:"أضف الملفات الخام وأي عناصر تخص علامتك مباشرة إلى مساحة مشروعك."},
+      {t:"صف طلبك", d:"أخبرنا بالنبرة والمدة والمراجع، أو أرسل لنا مثالاً يعجبك."},
+      {t:"نبدأ المونتاج", d:"يعمل محررك على المشروع بينما تتابع أعمالك الأخرى."},
+      {t:"راجع واستلم", d:"تستلم أول نسخة خلال 48 ساعة، تطلب التعديلات، ثم تنزّل الملف النهائي."}
+    ],
+    email_invalid: "الرجاء إدخال بريد إلكتروني صحيح.",
+    phone_invalid: "الرجاء إدخال رقم جوال صحيح.",
+    email_success: "تم تسجيلك في القائمة — سنتواصل معك قريباً.",
+    email_sending: "جارٍ الإضافة..."
+  }
+};
+
+let currentLang = 'en';
+
+function buildFrames(lang){
+  const track = document.getElementById('strip-track');
+  const total = 16;
+  let html = '';
+  for(let rep=0; rep<2; rep++){
+    for(let i=1;i<=total;i++){
+      const num = lang === 'ar' ? toArabicDigits(String(i).padStart(2,'0')) : String(i).padStart(3,'0');
+      html += `<div class="frame"><div class="grad"></div><div class="fnum">${num}</div></div>`;
+    }
+  }
+  track.innerHTML = html;
+}
+function toArabicDigits(str){
+  const map = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+  return str.split('').map(c => map[c] !== undefined ? map[c] : c).join('');
+}
+
+function buildSteps(lang){
+  const grid = document.getElementById('steps-grid');
+  const nums = ['01','02','03','04'];
+  grid.innerHTML = i18n[lang].steps.map((s,idx) => `
+    <div class="step">
+      <span class="step-num display">${lang==='ar' ? toArabicDigits(nums[idx]) : nums[idx]}</span>
+      <h4>${s.t}</h4>
+      <p>${s.d}</p>
+    </div>`).join('');
+}
+
+function buildWaveform(){
+  const wf = document.getElementById('waveform');
+  let html = '';
+  for(let i=0;i<70;i++){
+    const h = 6 + Math.round(Math.abs(Math.sin(i*0.35)) * 30 + Math.random()*6);
+    html += `<span style="height:${h}px"></span>`;
+  }
+  wf.innerHTML = html;
+}
+
+function applyI18n(lang){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(i18n[lang][key]) el.textContent = i18n[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if(i18n[lang][key]) el.placeholder = i18n[lang][key];
+  });
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  applyI18n(lang);
+  buildFrames(lang);
+  buildSteps(lang);
+}
+
+// ---- Waitlist storage ----
+let waitlistCount = null;
+
+async function loadCount(){
+  try{
+    const result = await window.storage.get('waitlist:count', true);
+    waitlistCount = result ? parseInt(result.value, 10) : 0;
+  }catch(e){
+    waitlistCount = 128; // baseline fallback if storage unavailable
+  }
+  document.getElementById('waitlist-count').textContent = (waitlistCount ?? 0).toLocaleString();
+}
+
+async function incrementCount(){
+  try{
+    const result = await window.storage.get('waitlist:count', true);
+    const cur = result ? parseInt(result.value, 10) : 0;
+    const next = cur + 1;
+    await window.storage.set('waitlist:count', String(next), true);
+    waitlistCount = next;
+  }catch(e){
+    waitlistCount = (waitlistCount ?? 0) + 1;
+  }
+  document.getElementById('waitlist-count').textContent = (waitlistCount ?? 0).toLocaleString();
+}
+
+function isValidEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+function isValidPhone(v){
+  const digits = v.replace(/[\s\-()]/g, '');
+  return /^\+?\d{7,15}$/.test(digits);
+}
+
+async function handleSubmit(emailInput, phoneInput, btn, note){
+  const email = emailInput.value.trim();
+  const phone = phoneInput.value.trim();
+  if(!isValidEmail(email)){
+    note.textContent = i18n[currentLang].email_invalid;
+    note.classList.remove('success');
+    return;
+  }
+  if(!isValidPhone(phone)){
+    note.textContent = i18n[currentLang].phone_invalid;
+    note.classList.remove('success');
+    return;
+  }
+  btn.disabled = true;
+  note.classList.remove('success');
+  note.textContent = i18n[currentLang].email_sending;
+  try{
+    await window.storage.set('waitlist:' + email.toLowerCase(), JSON.stringify({email, phone, lang: currentLang, ts: Date.now()}), true);
+  }catch(e){ /* storage may be unavailable; continue gracefully */ }
+  try{
+    const resp = await fetch('https://formsubmit.co/ajax/mohammedgassan501@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        phone: phone,
+        language: currentLang,
+        _subject: 'New MONTAJ waitlist signup',
+        message: `New waitlist signup — Email: ${email} | Phone: ${phone} | Site language: ${currentLang}`
+      })
+    });
+    if(!resp.ok){
+      console.error('FormSubmit responded with an error:', resp.status, await resp.text());
+    }
+  }catch(e){
+    console.error('FormSubmit request failed — likely a CORS/file:// restriction. Serve this page over http(s) instead of opening it directly from disk.', e);
+  }
+  await incrementCount();
+  note.textContent = i18n[currentLang].email_success;
+  note.classList.add('success');
+  emailInput.value = '';
+  phoneInput.value = '';
+  btn.disabled = false;
+}
+
+document.getElementById('waitlist-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  handleSubmit(document.getElementById('email-input'), document.getElementById('phone-input'), document.getElementById('submit-btn'), document.getElementById('form-note'));
+});
+document.getElementById('waitlist-form-2').addEventListener('submit', function(e){
+  e.preventDefault();
+  handleSubmit(document.getElementById('email-input-2'), document.getElementById('phone-input-2'), document.getElementById('submit-btn-2'), document.getElementById('form-note-2'));
+});
+
+buildWaveform();
+setLang('en');
+loadCount();
+</script>
+
+</body>
+</html>
