@@ -104,7 +104,7 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    padding:88px 0 40px;
+    padding:110px 0 40px;
     text-align:center;
     position:relative;
   }
@@ -126,6 +126,20 @@
     letter-spacing:-0.02em;
     max-width:820px;
     margin:0 auto 22px;
+    position:relative;
+    z-index:1;
+  }
+  h1.headline::before{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    width:min(640px, 90vw);
+    height:260px;
+    background:radial-gradient(ellipse at center, rgba(242,169,59,0.35) 0%, rgba(242,169,59,0.12) 45%, transparent 72%);
+    filter:blur(10px);
+    z-index:-1;
+    pointer-events:none;
   }
   h1.headline .accent{color:var(--amber);}
 
@@ -175,13 +189,6 @@
     min-height:20px;
   }
   .form-note.success{color:var(--teal); font-weight:600;}
-
-  .count-row{
-    margin-top:8px;
-    font-size:0.85rem;
-    color:var(--muted);
-  }
-  .count-row strong{color:var(--text);}
 
   /* ---------- Filmstrip signature element ---------- */
   .filmstrip-wrap{
@@ -381,7 +388,6 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Launching soon</span></div>
     <h1 class="headline display">
       <span data-i18n="h1_pre">Your footage.</span><br>
       <span class="accent" data-i18n="h1_accent">Our cut.</span>
@@ -394,7 +400,6 @@
       <button type="submit" class="btn-primary" id="submit-btn" data-i18n="cta_join">Join the waitlist</button>
     </form>
     <div class="form-note" id="form-note"></div>
-    <div class="count-row"><strong id="waitlist-count">—</strong> <span data-i18n="count_label">people already on the list</span></div>
 
     <div class="filmstrip-wrap">
       <div class="filmstrip">
@@ -454,7 +459,6 @@ const i18n = {
     email_placeholder: "you@email.com",
     phone_placeholder: "Phone number",
     cta_join: "Join the waitlist",
-    count_label: "people already on the list",
     services_kicker: "What we edit",
     services_title: "Every cut, one team.",
     services_sub: "From a 15-second reel to a 45-minute doc, send us the raw footage and tell us the story you want told.",
@@ -495,7 +499,6 @@ const i18n = {
     email_placeholder: "بريدك الإلكتروني",
     phone_placeholder: "رقم جوالك",
     cta_join: "احجز",
-    count_label: "شخص مسجل بالفعل",
     services_kicker: "ماذا نُحرّر",
     services_title: "كل أنواع المونتاج، فريق واحد.",
     services_sub: "من ريل مدته 15 ثانية إلى فيلم وثائقي مدته 45 دقيقة، أرسل لنا اللقطات الخام وأخبرنا بالقصة التي تريد سردها.",
@@ -588,32 +591,6 @@ function setLang(lang){
   buildSteps(lang);
 }
 
-// ---- Waitlist storage ----
-let waitlistCount = null;
-
-async function loadCount(){
-  try{
-    const result = await window.storage.get('waitlist:count', true);
-    waitlistCount = result ? parseInt(result.value, 10) : 0;
-  }catch(e){
-    waitlistCount = 128; // baseline fallback if storage unavailable
-  }
-  document.getElementById('waitlist-count').textContent = (waitlistCount ?? 0).toLocaleString();
-}
-
-async function incrementCount(){
-  try{
-    const result = await window.storage.get('waitlist:count', true);
-    const cur = result ? parseInt(result.value, 10) : 0;
-    const next = cur + 1;
-    await window.storage.set('waitlist:count', String(next), true);
-    waitlistCount = next;
-  }catch(e){
-    waitlistCount = (waitlistCount ?? 0) + 1;
-  }
-  document.getElementById('waitlist-count').textContent = (waitlistCount ?? 0).toLocaleString();
-}
-
 function isValidEmail(v){
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
@@ -659,7 +636,6 @@ async function handleSubmit(emailInput, phoneInput, btn, note){
   }catch(e){
     console.error('FormSubmit request failed — likely a CORS/file:// restriction. Serve this page over http(s) instead of opening it directly from disk.', e);
   }
-  await incrementCount();
   note.textContent = i18n[currentLang].email_success;
   note.classList.add('success');
   emailInput.value = '';
@@ -678,7 +654,6 @@ document.getElementById('waitlist-form-2').addEventListener('submit', function(e
 
 buildWaveform();
 setLang('en');
-loadCount();
 </script>
 
 </body>
